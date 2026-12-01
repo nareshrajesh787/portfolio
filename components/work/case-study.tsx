@@ -163,49 +163,6 @@ export function Decisions({ items }: { items: { title: string; body: string }[] 
   );
 }
 
-/**
- * Horizontal bars compared within panels on one shared scale. One emphasized bar (the model) in the accent,
- * baselines in neutral grey, every bar labelled directly with its name and value, so no legend is needed.
- */
-export function BarCompare({
-  panels,
-  unit,
-  label,
-}: {
-  panels: { title: string; rows: { label: string; value: number; highlight?: boolean }[] }[];
-  unit: string;
-  label: string;
-}) {
-  const max = Math.max(...panels.flatMap((p) => p.rows.map((r) => r.value)));
-  return (
-    <div className="!mt-2 grid grid-cols-1 md:grid-cols-2 gap-4" role="group" aria-label={label}>
-      {panels.map((p) => (
-        <div key={p.title} className="rounded-xl bg-surface border border-line-strong p-5">
-          <p className="text-sm font-medium text-ink mb-4">{p.title}</p>
-          <ul className="!list-none !pl-0 !space-y-3">
-            {p.rows.map((r) => (
-              <li key={r.label} className="!pl-0" title={`${r.label}: ${r.value} ${unit}`}>
-                <div className="flex justify-between gap-3 text-sm mb-1">
-                  <span className={r.highlight ? "text-ink font-medium" : "text-muted"}>{r.label}</span>
-                  <span className="text-ink tabular-nums">
-                    {r.value} {unit}
-                  </span>
-                </div>
-                <div className="h-2.5 rounded-full bg-band" aria-hidden>
-                  <div
-                    className={`h-full rounded-full ${r.highlight ? "bg-accent" : "bg-line-strong"}`}
-                    style={{ width: `${(r.value / max) * 100}%` }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export type ForestRow = { label: string; estimate: number; low?: number; high?: number; reference?: boolean };
 
 /**

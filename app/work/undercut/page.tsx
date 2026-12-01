@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import { BarCompare, CaseSection, CaseStudyHeader, DataTable, Decisions, Figure, Pipeline, StatTiles } from "@/components/work/case-study";
+import { CaseSection, CaseStudyHeader, DataTable, Decisions, Figure, Pipeline } from "@/components/work/case-study";
+import { CutoffExplorer } from "@/components/work/CutoffExplorer";
 import { FigurePlate } from "@/components/ui/frames";
 import { projects } from "@/lib/content";
 
@@ -28,36 +29,7 @@ export default function UndercutPage() {
       </CaseSection>
 
       <CaseSection id="results" title="Results">
-        <StatTiles
-          stats={[
-            { value: "9.2 s", label: "Error on remaining race time at half distance", compare: "Flat-pace baseline: 30.5 s" },
-            { value: "0.81 s", label: "Lap-time error (RMSE) at half distance", compare: "Flat-pace baseline: 1.58 s" },
-            { value: "80.8%", label: "Laps inside the 80% interval", compare: "Target band: 75–85%" },
-          ]}
-        />
-        <p className="text-sm text-faint">Medians over 62 dry races from 2024–2026, forecasting every later lap from the laps run so far.</p>
-        <BarCompare
-          label="Median error on a driver's remaining race time, by model and race-distance cutoff"
-          unit="s"
-          panels={[
-            {
-              title: "Remaining-race-time error at half distance",
-              rows: [
-                { label: "Flat pace (M0)", value: 30.54 },
-                { label: "Prior only (M0b)", value: 9.23 },
-                { label: "Bayesian update (M1)", value: 9.17, highlight: true },
-              ],
-            },
-            {
-              title: "Remaining-race-time error at three-quarter distance",
-              rows: [
-                { label: "Flat pace (M0)", value: 15.19 },
-                { label: "Prior only (M0b)", value: 5.6 },
-                { label: "Bayesian update (M1)", value: 4.03, highlight: true },
-              ],
-            },
-          ]}
-        />
+        <CutoffExplorer />
         <ul>
           <li>
             <strong>Lowest lap error at every cutoff</strong>, and the lead over the prior-only model grows as the race goes on: lap error of
