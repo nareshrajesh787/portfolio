@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
-import { ProjectRow } from "@/components/work/ProjectRow";
+import { ProjectList } from "@/components/work/ProjectRow";
 import { NowLine, NowPanel, NowProvider } from "@/components/home/Now";
 import { experience, homeProjects, now, proof, site } from "@/lib/content";
 
@@ -72,13 +72,9 @@ export default function Home() {
           </>
         }
       >
-        <div className="space-y-5">
-          {homeProjects.map((p, i) => (
-            <FadeIn key={p.slug} delay={i * 0.05}>
-              <ProjectRow project={p} />
-            </FadeIn>
-          ))}
-        </div>
+        <FadeIn>
+          <ProjectList projects={homeProjects} />
+        </FadeIn>
       </Section>
 
       <Section

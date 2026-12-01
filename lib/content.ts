@@ -158,7 +158,8 @@ export type Project = {
   slug: string;
   title: string;
   date: string;
-  status: "Live" | "In progress" | "Archived";
+  /** Optional: only shown when it adds information (live link, still being built). */
+  status?: "Live" | "In progress";
   /** What it is, in one sentence. */
   summary: string;
   /** The headline outcome, in one sentence. */
@@ -168,6 +169,8 @@ export type Project = {
   links: ProjectLink[];
   /** Has its own page at /work/[slug]. */
   caseStudy?: boolean;
+  /** Shown larger at the top of project lists. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -187,6 +190,7 @@ export const projects: Project[] = [
       { label: "Code", href: "https://github.com/nareshrajesh787/undercut" },
     ],
     caseStudy: true,
+    featured: true,
   },
   {
     slug: "sargassum-forecast",
@@ -205,6 +209,7 @@ export const projects: Project[] = [
       { label: "Code", href: "https://github.com/nareshrajesh787/sargassum-forecast" },
     ],
     caseStudy: true,
+    featured: true,
   },
   {
     slug: "learnai-assistants",
@@ -241,7 +246,6 @@ export const projects: Project[] = [
     slug: "clarity",
     title: "Clarity",
     date: "May 2026",
-    status: "Archived",
     summary:
       "A React Native app that reads facial expression, voice and text sentiment from daily video check-ins to help teens track their well-being.",
     result: "Multimodal pipeline (computer vision + Gemini) behind a TikTok-style vertical feed.",

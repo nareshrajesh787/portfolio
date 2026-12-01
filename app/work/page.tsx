@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
-import { ProjectRow } from "@/components/work/ProjectRow";
+import { ProjectList } from "@/components/work/ProjectRow";
 import { moreWork, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -21,10 +21,8 @@ export default function WorkPage() {
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
-        <section aria-label="Projects" className="space-y-5">
-          {projects.map((p) => (
-            <ProjectRow key={p.slug} project={p} />
-          ))}
+        <section aria-label="Projects">
+          <ProjectList projects={projects} />
         </section>
 
         <section aria-labelledby="more">

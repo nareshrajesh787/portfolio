@@ -12,7 +12,7 @@ export function CaseStudyHeader({ project, subtitle, role }: { project: Project;
         <ArrowLeft className="mr-1.5 h-4 w-4" /> All work
       </Link>
       <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent mt-8 mb-4">
-        Case study · {project.status}
+        Case study{project.status ? ` · ${project.status}` : ""}
       </p>
       <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] leading-[1.03]">{project.title}</h1>
       <p className="text-xl md:text-2xl text-muted leading-snug mt-3 max-w-3xl">{subtitle}</p>

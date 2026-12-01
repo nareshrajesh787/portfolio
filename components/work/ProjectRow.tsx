@@ -22,9 +22,7 @@ export function ProjectRow({ project }: { project: Project }) {
               project.title
             )}
           </h3>
-          <span className="text-sm text-faint">
-            {project.date} · {project.status}
-          </span>
+          <ProjectMeta project={project} />
         </div>
         <p className="text-muted leading-relaxed mt-2">{project.summary}</p>
         <p className="text-ink leading-relaxed mt-3">{project.result}</p>
@@ -32,6 +30,62 @@ export function ProjectRow({ project }: { project: Project }) {
         <ProjectLinks links={project.links} className="mt-5 md:mt-auto md:pt-5" />
       </div>
     </article>
+  );
+}
+
+function ProjectMeta({ project }: { project: Project }) {
+  return (
+    <span className="text-sm text-faint">
+      {project.date}
+      {project.status && ` · ${project.status}`}
+    </span>
+  );
+}
+
+/** A larger card for the strongest projects: image on top, more room for the summary and result. */
+export function FeaturedCard({ project, sizes = "(max-width: 1024px) 100vw, 560px" }: { project: Project; sizes?: string }) {
+  return (
+    <article className="flex flex-col gap-5 p-5 md:p-6 rounded-2xl bg-surface border border-line-strong">
+      <ProjectImage project={project} sizes={sizes} />
+      <div className="flex flex-col flex-1">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="text-2xl md:text-[1.75rem] font-bold tracking-[-0.035em]">
+            {project.caseStudy ? (
+              <Link href={`/work/${project.slug}`} className="hover:text-accent transition-colors">
+                {project.title}
+              </Link>
+            ) : (
+              project.title
+            )}
+          </h3>
+          <ProjectMeta project={project} />
+        </div>
+        <p className="text-muted leading-relaxed mt-2">{project.summary}</p>
+        <p className="text-ink leading-relaxed mt-3">{project.result}</p>
+        <p className="text-sm text-faint mt-3">{project.tags.join(" · ")}</p>
+        <ProjectLinks links={project.links} className="mt-5 md:mt-auto md:pt-5" />
+      </div>
+    </article>
+  );
+}
+
+/** Featured projects as large cards side by side, then the rest as rows. No group labels: size and order carry the ranking. */
+export function ProjectList({ projects }: { projects: Project[] }) {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+  return (
+    <div className="space-y-5">
+      {featured.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {featured.map((p) => (
+            <FeaturedCard key={p.slug} project={p} />
+          ))}
+        </div>
+      )}
+      {rest.map((p) => (
+        <ProjectRow key={p.slug} project={p} />
+      ))}
+    </div>
   );
 }
 
