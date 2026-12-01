@@ -1,16 +1,23 @@
 import Image from "next/image";
 
-/** Screenshot inside a minimal browser chrome. */
+/** Landscape screenshot with a thin border. */
 export function BrowserFrame({ src, alt, sizes, className = "" }: { src: string; alt: string; sizes: string; className?: string }) {
   return (
-    <div className={`rounded-xl overflow-hidden border border-line bg-band ${className}`}>
-      <div className="h-6 flex items-center gap-1.5 px-3 border-b border-line" aria-hidden>
-        <i className="h-2 w-2 rounded-full bg-line-strong" />
-        <i className="h-2 w-2 rounded-full bg-line-strong" />
-        <i className="h-2 w-2 rounded-full bg-line-strong" />
-      </div>
-      <div className="relative aspect-[16/10]">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
+    <div className={`relative aspect-[16/10] rounded-xl overflow-hidden border border-line-strong bg-band ${className}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
+    </div>
+  );
+}
+
+/**
+ * A light research figure (e.g. a matplotlib plot) shown as a paper plate, so it reads as an
+ * intentional figure on the dark site rather than a pasted screenshot.
+ */
+export function FigurePlate({ src, alt, sizes, className = "" }: { src: string; alt: string; sizes: string; className?: string }) {
+  return (
+    <div className={`relative aspect-[16/10] rounded-xl overflow-hidden bg-[#fafaf7] p-3 ${className}`}>
+      <div className="relative h-full w-full">
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-contain" />
       </div>
     </div>
   );

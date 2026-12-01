@@ -2,11 +2,11 @@
 
 export const site = {
   name: "Naresh Rajesh",
-  role: "Software Engineer",
+  role: "Applied ML & Software Engineer",
   location: "Atlanta, GA",
   url: "https://nareshrajesh.vercel.app",
   description:
-    "Naresh Rajesh is a software engineer in Atlanta building full-stack products and multimodal AI pipelines. Software engineering intern at iVue and co-founder of InnovateATL and LearnAI Forsyth.",
+    "Naresh Rajesh builds ML and software systems: a Bayesian F1 race-strategy engine, a satellite-driven sargassum forecast, and AI tools for Georgia nonprofits. Software engineering intern at iVue Robotics; co-founder of InnovateATL and LearnAI.",
   email: "nareshrajesh787@gmail.com",
   github: "https://github.com/nareshrajesh787",
   linkedin: "https://www.linkedin.com/in/naresh-rajesh",
@@ -15,9 +15,8 @@ export const site = {
 
 export const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
+  { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export type NowItem = {
@@ -30,137 +29,237 @@ export type NowItem = {
 
 // Drives the rotating "Now" line and hero panel caption on the home page.
 export const now: NowItem[] = [
-  { text: "Building route optimization for drones", org: "iVue", role: "SWE Intern", stat: "Vue · Nuxt · AWS" },
-  { text: "Co-founding a statewide startup competition", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
-  { text: "Shipping free AI tools for nonprofits", org: "LearnAI Forsyth", role: "Co-founder", stat: "4 nonprofits served", href: "https://learnai-forsyth.vercel.app/" },
+  { text: "Building flight-data pipelines for drones", org: "iVue Robotics", role: "SWE Intern", stat: "AWS · Vue · Nuxt" },
+  { text: "Finishing a Bayesian F1 race-strategy engine", org: "Undercut", role: "Creator", stat: "62 races backtested", href: "/work/undercut" },
+  { text: "Expanding a statewide startup competition to NC and TN", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
+  { text: "Building AI tools for Georgia nonprofits", org: "LearnAI", role: "Co-founder", stat: "110+ staff using them", href: "https://learnai-forsyth.vercel.app/" },
   { text: "Leading a 350-member chapter as Co-President", org: "FBLA", role: "Co-President", stat: "350 members" },
 ];
 
 export const proof = [
   { strong: "Wharton", rest: "Global Finalist" },
-  { strong: "FBLA", rest: "National 3rd" },
-  { strong: "Digital Tech", rest: "Student of the Year" },
+  { strong: "National Merit", rest: "Semifinalist" },
+  { strong: "FBLA", rest: "3x National Winner" },
 ];
 
-export const experience = [
-  { role: "Software Engineering Intern", org: "iVue", date: "Mar 2026 – Present", current: true },
-  { role: "Co-Founder", org: "InnovateATL", date: "May 2026 – Present", current: true, href: "https://innovateatl.org/" },
-  { role: "Co-Founder", org: "LearnAI Forsyth", date: "May 2026 – Present", current: true, href: "https://learnai-forsyth.vercel.app/" },
-  { role: "Chapter Co-President & Region 11 Officer", org: "FBLA", date: "Feb 2026 – Present", current: true },
-  { role: "Summer Intern, Aerospace Engineering", org: "Georgia Tech STEP", date: "Jun – Jul 2025", current: false },
+export type Role = {
+  role: string;
+  org: string;
+  date: string;
+  current: boolean;
+  href?: string;
+  /** One line used on the home page. */
+  highlight: string;
+  bullets: string[];
+};
+
+export const experience: Role[] = [
+  {
+    role: "Software Engineering Intern",
+    org: "iVue Robotics",
+    date: "Feb 2026 – Present",
+    current: true,
+    highlight: "Rebuilt the drone flight-data pipeline that a major buyer asked for as proof of reliability.",
+    bullets: [
+      "Rebuilt the flight-data pipeline to flag anomalies and summarize performance, the reliability evidence a major buyer asked for.",
+      "Build backend services on AWS (S3, Lambda, API routes, data processing) and route optimization for the Develop Air drone ground-control platform.",
+      "Ship Vue/Nuxt features such as profile editing and image uploads for a 30-person drone-software team.",
+    ],
+  },
+  {
+    role: "Co-Founder",
+    org: "InnovateATL",
+    date: "Jan 2026 – Present",
+    current: true,
+    href: "https://innovateatl.org/",
+    highlight: "Built Georgia's largest high school startup pitch competition: 200+ students, 70+ teams, 10+ sponsors.",
+    bullets: [
+      "Co-founded Georgia's largest high school startup pitch competition with an 8-person team: 200+ students on 70+ teams.",
+      "Secured 10+ sponsors and backers, including Microsoft, Georgia Tech CREATE-X, Babson College and three venture firms; raised $2,000+.",
+      "Expanding to North Carolina and Tennessee, plus a middle-school competition with a school-district partner.",
+    ],
+  },
+  {
+    role: "Co-Founder",
+    org: "LearnAI",
+    date: "Feb 2026 – Present",
+    current: true,
+    href: "https://learnai-forsyth.vercel.app/",
+    highlight: "Build free AI tools for Georgia nonprofits, now used by 110+ staff at four organizations.",
+    bullets: [
+      "Find nonprofit partners through cold outreach, run discovery calls, then build, deploy and maintain AI chatbots and automations.",
+      "Tools are in use by 110+ staff at The Place Forsyth, MentorMe North Georgia, Elachee and Bald Ridge Lodge; paid small-business work funds the nonprofit builds.",
+      "Teach practical AI use on Instagram and TikTok (20K+ views).",
+    ],
+  },
+  {
+    role: "Region 11 Officer & Chapter Co-President",
+    org: "FBLA",
+    date: "Aug 2022 – Present",
+    current: true,
+    highlight: "Grew the chapter from 180 to 350 members; national winners up 5x.",
+    bullets: [
+      "Grew the chapter from 180 to 350 members and lead a 16-person officer team; 2x Superior Chapter.",
+      "Doubled the competition team (100 to 200); national qualifiers 12 to 25, national winners up 5x.",
+      "Run the Region 11 conference for a 4,500+ member region across 15+ schools.",
+    ],
+  },
+  {
+    role: "Summer Intern, Aerospace Engineering",
+    org: "Georgia Tech STEP",
+    date: "Jun – Jul 2025",
+    current: false,
+    highlight: "Built a prototype rover for a simulated Enceladus mission.",
+    bullets: [
+      "Built a prototype rover for a simulated Enceladus mission on a 6-person team in a program backed by NASA, Boeing and Lockheed Martin.",
+      "Owned electrical design, systems integration and Arduino controls; presented at the closing symposium.",
+    ],
+  },
+];
+
+export const activities = [
+  { role: "Co-President", org: "Computer Science Club", detail: "60+ members; ran a county-wide hackathon for 115+ students from 10+ schools." },
+  { role: "Sergeant at Arms", org: "Technology Student Association", detail: "Won Georgia 1st in Cybersecurity (team capture-the-flag); chapter grew 150 to 200+." },
+  { role: "Co-President", org: "STEM & Entrepreneurship Club", detail: "Host founder and engineer speakers; connected 10+ members with internships." },
+  { role: "Digital Technology Ambassador", org: "Forsyth County Schools CTAE", detail: "Student advisor to the district CTAE office; panelist on the county AI-in-schools panel." },
+  { role: "Volunteer Instructor", org: "Alpharetta Tamil School", detail: "Teach Tamil reading, writing and speaking to K–8 students." },
 ];
 
 export const honors = [
-  { title: "Global Finalist (Top 10 of 5,000+ teams)", org: "Wharton Global Youth Investment Challenge" },
-  { title: "National 3rd Place", org: "FBLA Data Analysis" },
-  { title: "National 6th Place", org: "FBLA Management Information Systems" },
-  { title: "National 6th Place", org: "FBLA Digital Citizenship" },
-  { title: "State 1st Place", org: "TSA Cybersecurity" },
-  { title: "Digital Technology Student of the Year", org: "Forsyth County Schools CTAE" },
+  { title: "Global Finalist (Top 10 of 5,000+ teams)", org: "Wharton Global High School Investment Competition" },
+  { title: "Semifinalist", org: "National Merit Scholarship Program" },
+  { title: "3x National Winner: 3rd Data Analysis, 6th MIS, 6th Digital Citizenship", org: "Future Business Leaders of America" },
+  { title: "Georgia 1st, Cybersecurity", org: "Technology Student Association" },
+  { title: "Georgia 2nd & 3x International Qualifier", org: "DECA" },
+  { title: "Georgia Top 5", org: "National Personal Finance Challenge" },
+  { title: "Digital Technology Student of the Year", org: "West Forsyth High School CTAE" },
 ];
 
 export const education = {
   school: "West Forsyth High School",
   graduation: "Expected May 2027",
-  rank: "1 / 655",
+  rank: "1 / 657",
   dualEnrollment: [
-    { school: "Georgia Tech", courses: ["CS 1301", "MATH 1554", "MATH 2551"] },
-    { school: "Georgia State University", courses: [] as string[] },
+    { school: "Georgia Tech", courses: ["CS 1301", "Linear Algebra", "Multivariable Calculus"] },
+    { school: "Georgia State University", courses: ["Microeconomics", "Business, Value & You"] },
   ],
 };
 
 export const skills = [
-  { group: "Languages", items: ["Python", "Java", "JavaScript", "SQL"] },
-  { group: "AI/ML & Data", items: ["PyTorch", "Scikit-learn", "Pandas", "NumPy", "LLM APIs (Gemini)"] },
-  { group: "Web & Mobile", items: ["React", "React Native", "Vue.js", "Nuxt", "Node.js", "FastAPI", "Tailwind CSS"] },
-  { group: "Cloud & Tools", items: ["AWS (S3, Lambda)", "Firebase", "Git"] },
+  { group: "ML & Data", items: ["PyTorch", "scikit-learn", "LightGBM", "Bayesian modeling", "pandas", "NumPy", "LLM APIs (Gemini)", "AssemblyAI"] },
+  { group: "Web & Mobile", items: ["React", "Next.js", "React Native", "Vue.js", "Nuxt", "Node.js", "FastAPI", "Tailwind CSS"] },
+  { group: "Languages & Infra", items: ["Python", "TypeScript", "Java", "SQL", "AWS (S3, Lambda)", "Firebase", "GitHub Actions", "Vercel"] },
+  { group: "Business", items: ["Financial modeling", "Portfolio optimization", "Pitching"] },
 ];
+
+export type ProjectLink = { label: string; href: string };
 
 export type Project = {
+  slug: string;
   title: string;
   date: string;
-  imageUrl: string;
+  /** Optional: only shown when it adds information (live link, still being built). */
+  status?: "Live" | "In progress";
+  /** What it is, in one sentence. */
   summary: string;
-  description: string;
-  problem: string;
-  approach: string;
-  impact: string;
+  /** The headline outcome, in one sentence. */
+  result: string;
   tags: string[];
-  githubUrl: string;
-  liveUrl?: string;
-  mobileLayout?: boolean;
+  image: { src: string; alt: string; kind: "screenshot" | "figure" | "phone" };
+  links: ProjectLink[];
+  /** Has its own page at /work/[slug]. */
+  caseStudy?: boolean;
+  /** Shown larger at the top of project lists. */
+  featured?: boolean;
 };
 
-export const featuredProject: Project = {
-  title: "SpeechScore",
-  date: "Feb 2026",
-  imageUrl: "/speechscore.png",
-  summary:
-    "Speech coaching platform with real-time feedback on pacing, clarity and filler words, powered by AssemblyAI transcription and Gemini scoring.",
-  description:
-    "A full-stack speech coaching platform with real-time feedback on pacing, clarity, and filler words.",
-  problem:
-    "Public speaking coaching is primarily inaccessible and highly subjective, making it difficult for individuals to systematically improve their communication skills.",
-  approach:
-    "Built a React + FastAPI platform around a multi-model pipeline: AssemblyAI transcription feeds Gemini rubric scoring, plus an \"Ask the Coach\" feature for follow-up questions. Deployed on Railway with Firebase authentication for secure data persistence.",
-  impact:
-    "Delivers immediate, actionable communication metrics to users, democratizing access to professional-level speech analysis.",
-  tags: ["Solo Developer", "React", "FastAPI", "Gemini", "Firebase"],
-  githubUrl: "https://github.com/nareshrajesh787/SpeechScore",
-  liveUrl: "https://speech-score.vercel.app/",
-};
-
-export const moreProjects: Project[] = [
+export const projects: Project[] = [
   {
-    title: "PeerPoint",
-    date: "2025",
-    imageUrl: "/Peerpoint.png",
-    summary: "Django platform using OpenAI to generate structured peer review feedback.",
-    description:
-      "A secure Django platform using PostgreSQL and the OpenAI API to generate structured feedback for academic peer reviews.",
-    problem:
-      "Academic peer reviews often lack structured, constructive feedback aligned with specific grading rubrics, reducing their educational value.",
-    approach:
-      "Developed a secure Django-based platform utilizing PostgreSQL and the OpenAI API to analyze student reviews and programmatically generate structured feedback.",
-    impact:
-      "Standardized the peer review process, improving feedback quality and accelerating student growth. Placed 2nd (Internet Applications) at the Lanier Regional Tech Fair.",
-    tags: ["Django", "PostgreSQL", "OpenAI"],
-    githubUrl: "https://github.com/nareshrajesh787/PeerPoint",
-    liveUrl: "https://techfair24-25.onrender.com/",
+    slug: "undercut",
+    title: "Undercut",
+    date: "Dec 2026",
+    status: "In progress",
+    summary:
+      "A probabilistic F1 race-strategy engine that updates its forecast of every driver's race lap by lap and plans pit stops that react to safety cars.",
+    result:
+      "At half distance, cut the median error on a driver's remaining race time from 30.5 s to 9.2 s across 62 races, with calibrated intervals.",
+    tags: ["Python", "Bayesian modeling", "Dynamic programming", "pandera"],
+    image: { src: "/work/undercut-era-shift.png", alt: "Undercut forecast error on 2026 races by prior setting", kind: "figure" },
+    links: [
+      { label: "Case study", href: "/work/undercut" },
+      { label: "Code", href: "https://github.com/nareshrajesh787/undercut" },
+    ],
+    caseStudy: true,
+    featured: true,
   },
   {
+    slug: "sargassum-forecast",
+    title: "Sargassum Forecast",
+    date: "Nov 2026",
+    status: "Live",
+    summary:
+      "Daily seaweed forecasts for 8 South Florida beaches from satellite detections, an ocean-drift model and LightGBM, with a cleanup-crew planner.",
+    result:
+      "Fully automated: a daily GitHub Action freezes forecasts for 8 beaches, scores past ones, and publishes the API behind a live map and crew planner.",
+    tags: ["Python", "LightGBM", "OpenDrift", "Next.js", "GitHub Actions"],
+    image: { src: "/work/sargassum-app.png", alt: "Sargassum Forecast map with beach-level forecasts", kind: "screenshot" },
+    links: [
+      { label: "Case study", href: "/work/sargassum-forecast" },
+      { label: "Live app", href: "https://sargassum-forecast.vercel.app" },
+      { label: "Code", href: "https://github.com/nareshrajesh787/sargassum-forecast" },
+    ],
+    caseStudy: true,
+    featured: true,
+  },
+  {
+    slug: "learnai-assistants",
+    title: "AI assistants for nonprofits",
+    date: "2026",
+    status: "Live",
+    summary:
+      "Grounded chatbots built through LearnAI that answer only from a nonprofit's approved information, with a source on every answer and English or Spanish replies.",
+    result: "LearnAI's tools are used by 110+ staff at four Georgia nonprofits.",
+    tags: ["Next.js", "Gemini File Search", "TypeScript"],
+    image: { src: "/work/learnai-mentorme.png", alt: "MentorMe North Georgia information assistant", kind: "screenshot" },
+    links: [
+      { label: "MentorMe demo", href: "https://mentorme-chatbot.vercel.app" },
+      { label: "Autrey Mill demo", href: "https://autrey-mill-chatbot.vercel.app" },
+      { label: "Code", href: "https://github.com/nareshrajesh787/mentorme-chatbot" },
+    ],
+  },
+  {
+    slug: "speechscore",
+    title: "SpeechScore",
+    date: "Sep 2026",
+    status: "Live",
+    summary:
+      "A speech coaching platform: AssemblyAI transcription feeds Gemini rubric scoring for real-time feedback on pacing, clarity and filler words.",
+    result: "Solo full-stack build (React, FastAPI, Firebase auth), deployed and live.",
+    tags: ["React", "FastAPI", "AssemblyAI", "Gemini", "Firebase"],
+    image: { src: "/speechscore.png", alt: "SpeechScore practice studio", kind: "screenshot" },
+    links: [
+      { label: "Live app", href: "https://speech-score.vercel.app/" },
+      { label: "Code", href: "https://github.com/nareshrajesh787/SpeechScore" },
+    ],
+  },
+  {
+    slug: "clarity",
     title: "Clarity",
-    date: "Oct 2025",
-    imageUrl: "/Clarity.jpeg",
-    mobileLayout: true,
-    summary: "Multimodal check-ins reading face, voice and text sentiment.",
-    description:
-      "A cross-platform React Native app that reads facial expression, voice, and text sentiment from daily check-ins.",
-    problem:
-      "Teens face an accessibility gap in mental health resources, and text-only journaling apps miss the nuance of how someone is actually doing day to day.",
-    approach:
-      "Co-developed a React Native (Expo) app with a multimodal pipeline, computer vision plus Gemini, that reads facial expression, vocal tone, and text sentiment from daily video check-ins, surfaced through a TikTok-style vertical feed.",
-    impact:
-      "Enables richer, real-time emotional tracking with an accessible, familiar interface, giving users deeper wellness insights than conventional journaling.",
-    tags: ["React Native", "Expo", "Computer Vision", "Gemini"],
-    githubUrl: "https://github.com/nareshrajesh787/Clarity",
-  },
-  {
-    title: "EcoSearch",
-    date: "2025",
-    imageUrl: "/EcoSearch.png",
-    summary: "Localized environmental data explorer built on public APIs.",
-    description:
-      "A web app raising local environmental awareness with Python data libraries and the Open-Meteo and Nominatim APIs.",
-    problem:
-      "Individuals often lack centralized, accessible data regarding key environmental factors in their immediate local areas.",
-    approach:
-      "Utilized Python libraries (pandas, numpy, matplotlib) alongside APIs like Open-Meteo and Nominatim to create a localized data visualization platform.",
-    impact:
-      "Combined data science techniques with public environmental APIs to promote sustainability through local awareness. Placed 2nd at West Hack'd.",
-    tags: ["Python", "Pandas", "APIs"],
-    githubUrl: "https://github.com/nareshrajesh787/EcoSearch",
+    date: "May 2026",
+    summary:
+      "A React Native app that reads facial expression, voice and text sentiment from daily video check-ins to help teens track their well-being.",
+    result: "Multimodal pipeline (computer vision + Gemini) behind a TikTok-style vertical feed.",
+    tags: ["React Native", "Expo", "Computer vision", "Gemini"],
+    image: { src: "/Clarity.jpeg", alt: "Clarity emotion analysis screen", kind: "phone" },
+    links: [{ label: "Code", href: "https://github.com/nareshrajesh787/Clarity" }],
   },
 ];
 
-export const homeProjects = [featuredProject, moreProjects[1]];
+/** Older work, listed compactly under "More" on the Work page. */
+export const moreWork = [
+  { title: "PeerPoint", detail: "AI peer-review platform (Django, OpenAI). 2nd, Lanier Regional Tech Fair.", href: "https://github.com/nareshrajesh787/PeerPoint" },
+  { title: "EcoSearch", detail: "Address-level climate data explorer (Django, Open-Meteo). 2nd overall, West Hack'd.", href: "https://github.com/nareshrajesh787/EcoSearch" },
+  { title: "CS50 AI", detail: "Search, logic and game-playing agents: minimax Tic-Tac-Toe, Minesweeper inference, Knights and Knaves.", href: "https://github.com/nareshrajesh787?tab=repositories&q=CS50AI" },
+];
+
+export const homeProjects = projects.slice(0, 4);
