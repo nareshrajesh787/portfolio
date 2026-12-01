@@ -33,7 +33,7 @@ export default function OpengraphImage() {
             <span style={{ color: "#b6f36a" }}>.</span>
           </div>
           <div style={{ display: "flex", fontSize: 40, color: "#a3a8b0", marginTop: 16 }}>
-            I engineer AI products people actually use.
+            ML and software systems, and the teams around them.
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#7d838c" }}>nareshrajesh.vercel.app</div>

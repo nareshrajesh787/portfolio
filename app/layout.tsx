@@ -43,7 +43,7 @@ const personJsonLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Atlanta", addressRegion: "GA", addressCountry: "US" },
-  worksFor: { "@type": "Organization", name: "iVue" },
+  worksFor: { "@type": "Organization", name: "iVue Robotics" },
   sameAs: [site.github, site.linkedin],
 };
 

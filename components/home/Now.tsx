@@ -36,11 +36,12 @@ export function NowProvider({ items, children }: { items: NowItem[]; children: R
 
 function OrgLink({ item }: { item: NowItem }) {
   if (!item.href) return <>{item.org}</>;
+  const external = !item.href.startsWith("/");
   return (
     <a
       href={item.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className="border-b border-line-strong hover:border-accent hover:text-accent transition-colors"
     >
       {item.org}
@@ -93,7 +94,12 @@ export function NowPanel({ src, alt }: { src: string; alt: string }) {
         </span>
         <span key={`s${index}`} className="animate-fade-in text-accent font-medium whitespace-nowrap">
           {item.href ? (
-            <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            <a
+              href={item.href}
+              target={item.href.startsWith("/") ? undefined : "_blank"}
+              rel={item.href.startsWith("/") ? undefined : "noopener noreferrer"}
+              className="hover:underline"
+            >
               {item.stat} →
             </a>
           ) : (

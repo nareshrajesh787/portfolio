@@ -52,7 +52,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="ml-1 px-4 py-2 rounded-lg bg-ink text-bg hover:bg-accent text-sm font-semibold transition-colors"
           >
-            Resume
+            CV
           </a>
         </div>
 
@@ -99,7 +99,7 @@ export function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="mt-2 mb-1 px-3 py-3 rounded-lg text-center font-semibold bg-accent text-on-accent"
               >
-                View Resume
+                View CV
               </a>
             </div>
           </motion.div>

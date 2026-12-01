@@ -6,7 +6,7 @@ const external = [
   { href: `mailto:${site.email}`, label: "Email" },
   { href: site.github, label: "GitHub" },
   { href: site.linkedin, label: "LinkedIn" },
-  { href: site.resume, label: "Resume" },
+  { href: site.resume, label: "CV" },
 ];
 
 export function Footer() {
@@ -19,7 +19,7 @@ export function Footer() {
               Naresh<span className="text-accent">.</span>
             </Link>
             <p className="text-muted text-sm leading-relaxed max-w-xs mt-3">
-              Software engineer in {site.location}, building full-stack products and multimodal AI pipelines.
+              Applied ML and software engineer in {site.location}.
             </p>
           </div>
 

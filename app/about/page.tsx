@@ -3,12 +3,12 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
-import { education, experience, honors, site, skills } from "@/lib/content";
+import { activities, education, experience, honors, site, skills } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Naresh Rajesh: software engineering intern at iVue, co-founder of InnovateATL and LearnAI Forsyth, and FBLA chapter co-president in the Atlanta area.",
+    "About Naresh Rajesh: software engineering intern at iVue Robotics, co-founder of InnovateATL and LearnAI, FBLA chapter co-president, and Wharton Global Finalist in Atlanta.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
         kicker={`About · ${site.location}`}
         title={
           <>
-            I build software, and the teams and communities around it<span className="text-accent">.</span>
+            I build ML and software systems, and the teams around them<span className="text-accent">.</span>
           </>
         }
       />
@@ -30,15 +30,20 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-5 text-lg text-muted leading-relaxed">
               <p>
-                I&apos;m a software engineer and a student at West Forsyth High School, taking Georgia Tech computer
-                science and math courses through dual enrollment. Right now I&apos;m a software engineering intern at{" "}
-                <span className="text-ink font-medium">iVue</span>, shipping features and leading backend work on AWS for
-                a drone ground-control platform.
+                I&apos;m a software engineer in Atlanta, finishing high school at West Forsyth while taking Georgia Tech math and
+                computer science through dual enrollment. Right now I&apos;m a software engineering intern at{" "}
+                <span className="text-ink font-medium">iVue Robotics</span>, working on the data pipelines and backend behind a
+                drone ground-control platform.
               </p>
               <p>
-                I like building things that leave the demo stage: AI speech coaching, multimodal mental-health check-ins,
-                and free AI tools for local nonprofits. Outside of code, I co-founded a statewide startup competition and
-                lead one of Georgia&apos;s largest FBLA chapters.
+                On my own, I build forecasting systems and test them hard: a Bayesian F1 race-strategy engine and a satellite-driven
+                seaweed forecast, both evaluated on data they never saw. Through LearnAI, I build AI tools now used by 110+ staff at
+                four Georgia nonprofits.
+              </p>
+              <p>
+                The business side matters to me too. I led the quantitative work for a Wharton Global Finalist investment team,
+                co-founded InnovateATL, Georgia&apos;s largest high school startup competition, and lead one of the state&apos;s largest
+                FBLA chapters.
               </p>
               <a
                 href={site.resume}
@@ -46,7 +51,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center h-12 px-6 mt-3 rounded-xl bg-accent text-on-accent font-semibold hover:brightness-110 transition"
               >
-                View full resume <ArrowUpRight className="ml-2 h-4 w-4" />
+                View CV <ArrowUpRight className="ml-2 h-4 w-4" />
               </a>
             </div>
             <figure className="lg:col-span-6 rounded-2xl overflow-hidden border border-line-strong">
@@ -63,33 +68,57 @@ export default function AboutPage() {
           </div>
         </FadeIn>
 
-        {/* Highlights + honors side by side */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
-          <FadeIn>
-            <section aria-labelledby="highlights">
-              <SectionTitle id="highlights">Highlights</SectionTitle>
-              <ul className="divide-y divide-line border-y border-line">
-                {experience.map((item) => (
-                  <li key={item.org + item.role} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-6">
-                    <p className="text-ink">
-                      {item.role} ·{" "}
+        {/* Experience with outcomes */}
+        <FadeIn>
+          <section aria-labelledby="experience">
+            <SectionTitle id="experience">Experience</SectionTitle>
+            <ul className="divide-y divide-line border-y border-line">
+              {experience.map((item) => (
+                <li key={item.org} className="py-6 grid grid-cols-1 md:grid-cols-[minmax(0,18rem)_1fr] gap-2 md:gap-10">
+                  <div>
+                    <p className="text-lg font-semibold text-ink">
                       {item.href ? (
                         <a
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold border-b border-line-strong hover:border-accent hover:text-accent transition-colors"
+                          className="border-b border-line-strong hover:border-accent hover:text-accent transition-colors"
                         >
                           {item.org}
                         </a>
                       ) : (
-                        <span className="font-semibold">{item.org}</span>
+                        item.org
                       )}
                     </p>
-                    <p className="flex items-center gap-2 font-mono text-xs text-faint whitespace-nowrap">
+                    <p className="text-muted mt-0.5">{item.role}</p>
+                    <p className="flex items-center gap-2 font-mono text-xs text-faint mt-1.5">
                       {item.current && <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />}
                       {item.date}
                     </p>
+                  </div>
+                  <ul className="list-disc pl-5 space-y-2 text-muted leading-relaxed marker:text-line-strong">
+                    {item.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </FadeIn>
+
+        {/* Leadership + honors side by side */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
+          <FadeIn>
+            <section aria-labelledby="leadership">
+              <SectionTitle id="leadership">Leadership &amp; activities</SectionTitle>
+              <ul className="divide-y divide-line border-y border-line">
+                {activities.map((a) => (
+                  <li key={a.org} className="py-4">
+                    <p className="text-ink">
+                      {a.role} · <span className="font-semibold">{a.org}</span>
+                    </p>
+                    <p className="text-sm text-muted mt-1">{a.detail}</p>
                   </li>
                 ))}
               </ul>
@@ -101,9 +130,9 @@ export default function AboutPage() {
               <SectionTitle id="honors">Honors</SectionTitle>
               <ul className="divide-y divide-line border-y border-line">
                 {honors.map((h) => (
-                  <li key={h.title + h.org} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-6">
+                  <li key={h.title + h.org} className="py-4">
                     <p className="text-ink font-medium">{h.title}</p>
-                    <p className="text-sm text-muted sm:text-right">{h.org}</p>
+                    <p className="text-sm text-muted mt-1">{h.org}</p>
                   </li>
                 ))}
               </ul>
@@ -150,7 +179,8 @@ export default function AboutPage() {
 
             <SideCard title="Off-screen">
               <p className="text-sm text-muted leading-relaxed">
-                Hitting the gym, playing soccer, and supporting Bayern Munich &amp; the Atlanta Hawks.
+                13 years of competitive soccer (captained my team to a regional league title), the gym, and too much time
+                following Bayern Munich and the Atlanta Hawks.
               </p>
             </SideCard>
           </div>
