@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { CaseSection, CaseStudyHeader, DataTable, Decisions, Figure, ForestPlot, Pipeline, StatTiles } from "@/components/work/case-study";
 import { BrowserFrame, FigurePlate } from "@/components/ui/frames";
+import { LiveSargassum } from "@/components/work/LiveSargassum";
 import { projects } from "@/lib/content";
 
 const project = projects.find((p) => p.slug === "sargassum-forecast")!;
@@ -39,6 +40,8 @@ export default function SargassumPage() {
           <BrowserFrame src="/work/sargassum-app.png" alt="Sargassum Forecast map of 8 Broward County beaches" sizes="(max-width: 1024px) 100vw, 860px" />
         </Figure>
       </CaseSection>
+
+      <LiveSargassum />
 
       <CaseSection id="results" title="Results">
         <p>
