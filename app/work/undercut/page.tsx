@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { CaseSection, CaseStudyHeader, DataTable, Decisions, Figure, Pipeline, StatTiles } from "@/components/work/case-study";
+import { BarCompare, CaseSection, CaseStudyHeader, DataTable, Decisions, Figure, Pipeline, StatTiles } from "@/components/work/case-study";
 import { FigurePlate } from "@/components/ui/frames";
 import { projects } from "@/lib/content";
 
@@ -25,6 +25,9 @@ export default function UndercutPage() {
           public timing data, a Bayesian lap-time model that updates after every lap, models for safety cars and pit-stop losses, and an
           optimizer that turns all of it into a pit strategy that reacts to safety cars.
         </p>
+      </CaseSection>
+
+      <CaseSection id="results" title="Results">
         <StatTiles
           stats={[
             { value: "9.2 s", label: "Error on remaining race time at half distance", compare: "Flat-pace baseline: 30.5 s" },
@@ -33,6 +36,61 @@ export default function UndercutPage() {
           ]}
         />
         <p className="text-sm text-faint">Medians over 62 dry races from 2024–2026, forecasting every later lap from the laps run so far.</p>
+        <BarCompare
+          label="Median error on a driver's remaining race time, by model and race-distance cutoff"
+          unit="s"
+          panels={[
+            {
+              title: "Remaining-race-time error at half distance",
+              rows: [
+                { label: "Flat pace (M0)", value: 30.54 },
+                { label: "Prior only (M0b)", value: 9.23 },
+                { label: "Bayesian update (M1)", value: 9.17, highlight: true },
+              ],
+            },
+            {
+              title: "Remaining-race-time error at three-quarter distance",
+              rows: [
+                { label: "Flat pace (M0)", value: 15.19 },
+                { label: "Prior only (M0b)", value: 5.6 },
+                { label: "Bayesian update (M1)", value: 4.03, highlight: true },
+              ],
+            },
+          ]}
+        />
+        <ul>
+          <li>
+            <strong>Lowest lap error at every cutoff</strong>, and the lead over the prior-only model grows as the race goes on: lap error of
+            0.767 s against 0.859 s at three-quarter distance, a 28% cut in remaining-time error.
+          </li>
+          <li>
+            <strong>Well calibrated.</strong> 80% intervals cover 80.7% of held-out laps pooled across cutoffs, and 50% intervals cover 50.3–51.8%.
+          </li>
+          <li>
+            <strong>Safety-car model</strong> beats a constant-rate baseline on the 2026 season (log-loss 0.0915 against 0.0920 over 22 races).
+          </li>
+          <li>
+            <strong>All seven acceptance targets met</strong>, including reproducing the feasibility baselines within 5%.
+          </li>
+        </ul>
+        <Figure caption="Era-shift study on 2026, the first season of new regulations: forecast error with old-era priors (a), priors updated race by race (b), and in-race updating alone (c). Past half distance, in-race data alone matches or beats priors from the old era.">
+          <FigurePlate src="/work/undercut-era-shift.png" alt="Line charts of lap RMSE and remaining-time error on 2026 races by prior setting and race-distance cutoff" sizes="(max-width: 1024px) 100vw, 860px" className="!aspect-[1170/468]" />
+        </Figure>
+        <DataTable
+          caption="Exact values. Median over races. M0: driver's flat average pace. M0b: same model structure with shared parameters left at the prior. M1: full in-race Bayesian update."
+          columns={["Model · cutoff", "Races", "Lap RMSE (s)", "Remaining-time error (s)", "80% coverage"]}
+          rows={[
+            ["M0 · 25%", 61, "1.603", "44.57", "–"],
+            ["M0b · 25%", 61, "0.915", "15.80", "80.3%"],
+            ["M1 · 25%", 61, "0.908", "15.81", "80.7%"],
+            ["M0 · 50%", 62, "1.582", "30.54", "–"],
+            ["M0b · 50%", 62, "0.852", "9.23", "81.8%"],
+            ["M1 · 50%", 62, "0.811", "9.17", "80.8%"],
+            ["M0 · 75%", 62, "1.414", "15.19", "–"],
+            ["M0b · 75%", 62, "0.859", "5.60", "81.5%"],
+            ["M1 · 75%", 62, "0.767", "4.03", "80.2%"],
+          ]}
+        />
       </CaseSection>
 
       <CaseSection id="architecture" title="Architecture">
@@ -104,28 +162,6 @@ export default function UndercutPage() {
             <strong>Numbers come from files.</strong> Every number published about the model has to exist in a committed report.
           </li>
         </ul>
-      </CaseSection>
-
-      <CaseSection id="results" title="Results">
-        <p>
-          The Bayesian model (M1) beats both baselines at every cutoff, and its lead over the prior-only model grows as the race goes on: 0.767 s
-          against 0.859 s lap error at three-quarter distance.
-        </p>
-        <DataTable
-          caption="Median over races. M0: driver's flat average pace. M0b: same model structure with shared parameters left at the prior. M1: full in-race Bayesian update."
-          columns={["Model · cutoff", "Races", "Lap RMSE (s)", "Remaining-time error (s)", "80% coverage"]}
-          rows={[
-            ["M0 · 50%", 62, "1.582", "30.54", "–"],
-            ["M0b · 50%", 62, "0.852", "9.23", "81.8%"],
-            ["M1 · 50%", 62, "0.811", "9.17", "80.8%"],
-            ["M0 · 75%", 62, "1.414", "15.19", "–"],
-            ["M0b · 75%", 62, "0.859", "5.60", "81.5%"],
-            ["M1 · 75%", 62, "0.767", "4.03", "80.2%"],
-          ]}
-        />
-        <Figure caption="Era-shift study on 2026, the first season of new regulations: forecast error with old-era priors (a), priors updated race by race (b), and in-race updating alone (c). Past half distance, in-race data alone matches or beats priors from the old era.">
-          <FigurePlate src="/work/undercut-era-shift.png" alt="Line charts of lap RMSE and remaining-time error on 2026 races by prior setting and race-distance cutoff" sizes="(max-width: 1024px) 100vw, 860px" className="!aspect-[1170/468]" />
-        </Figure>
       </CaseSection>
 
       <CaseSection id="next" title="What's next">

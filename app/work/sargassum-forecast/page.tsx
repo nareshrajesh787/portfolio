@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { CaseSection, CaseStudyHeader, Decisions, Figure, Pipeline, StatTiles } from "@/components/work/case-study";
+import { CaseSection, CaseStudyHeader, DataTable, Decisions, Figure, ForestPlot, Pipeline, StatTiles } from "@/components/work/case-study";
 import { BrowserFrame, FigurePlate } from "@/components/ui/frames";
 import { projects } from "@/lib/content";
 
@@ -38,6 +38,77 @@ export default function SargassumPage() {
         <Figure caption="The live app: each beach's chance of a moderate-or-worse sargassum day, with a lead-time slider, simulated drift particles, and an 80% band from past performance.">
           <BrowserFrame src="/work/sargassum-app.png" alt="Sargassum Forecast map of 8 Broward County beaches" sizes="(max-width: 1024px) 100vw, 860px" />
         </Figure>
+      </CaseSection>
+
+      <CaseSection id="results" title="Results">
+        <p>
+          I benchmarked six models, from simple persistence up to the physics-ML hybrid, against each beach&apos;s seasonal average on the
+          held-out 2025–2026 seasons, with models frozen before those seasons were unlocked. Brier skill measures how much better a model&apos;s
+          probabilities are than the seasonal average (0 = the same); ROC-AUC measures how well it ranks high-risk days.
+        </p>
+        <StatTiles
+          stats={[
+            { value: "0.724", label: "ROC-AUC, physics-ML hybrid", compare: "Seasonal average: 0.701" },
+            { value: "+0.064", label: "Brier skill, physics-ML hybrid", compare: "95% CI 0.032 to 0.096, with observed target-day conditions" },
+            { value: "−0.018", label: "Brier skill, forecast-time inputs only", compare: "95% CI −0.040 to 0.005, level with the seasonal average", neutral: true },
+          ]}
+        />
+        <Figure caption="Brier skill relative to each beach's seasonal average on 2025–2026 (leads of 1–7 days pooled), with 95% weekly block-bootstrap intervals. Right of the dashed line is better than the seasonal average. The second group was given observed target-day weather and ocean conditions.">
+          <ForestPlot
+            domain={[-0.07, 0.11]}
+            ticks={[-0.05, 0, 0.05, 0.1]}
+            axisLabel="Brier skill vs. seasonal average (higher is better)"
+            groups={[
+              {
+                title: "Forecast-time inputs only",
+                rows: [
+                  { label: "Seasonal average", estimate: 0, reference: true },
+                  { label: "Persistence (latest report)", estimate: -0.011, low: -0.029, high: 0.006 },
+                  { label: "LightGBM, forecast-time inputs", estimate: -0.018, low: -0.04, high: 0.005 },
+                ],
+              },
+              {
+                title: "With observed target-day conditions",
+                rows: [
+                  { label: "Drift model alone", estimate: -0.025, low: -0.057, high: 0.004 },
+                  { label: "Physics-ML hybrid", estimate: 0.064, low: 0.032, high: 0.096 },
+                  { label: "Hybrid + calibration (served)", estimate: -0.034, low: -0.058, high: -0.011 },
+                ],
+              },
+            ]}
+          />
+        </Figure>
+        <p>What the evaluation showed:</p>
+        <ul>
+          <li>
+            <strong>Skill comes from the day&apos;s conditions.</strong> The hybrid beats the seasonal average when it knows the target day&apos;s
+            winds, waves and currents. Live forecasts have to use weather forecasts instead, which is what the 2027 season is now measuring.
+          </li>
+          <li>
+            <strong>2026 was a record season.</strong> 35.9% of reported beach-days had moderate or worse sargassum, against 19.8% in 2025 and 9.2% in 2024.
+            Calibrating on the quiet 2024 season led every model to under-forecast 2026.
+          </li>
+          <li>
+            <strong>The drift simulation added no measurable skill</strong> on top of the other features (Brier change +0.0004 [−0.0004,
+            +0.0012] when removed).
+          </li>
+          <li>
+            <strong>Crew planning:</strong> in a simulated backtest across 21 combinations of crew budget and booking lead, planning from the
+            forecast never beat planning from the seasonal average.
+          </li>
+        </ul>
+        <DataTable
+          caption="Exact values, 2025–2026 pooled over leads of 1–7 days."
+          columns={["Model", "Inputs", "Brier skill [95% CI]", "ROC-AUC [95% CI]"]}
+          rows={[
+            ["Seasonal average", "forecast-time", "0 (reference)", "0.701 [0.651, 0.743]"],
+            ["Persistence (latest report)", "forecast-time", "−0.011 [−0.029, 0.006]", "0.616 [0.578, 0.649]"],
+            ["LightGBM, forecast-time inputs", "forecast-time", "−0.018 [−0.040, 0.005]", "0.671 [0.620, 0.716]"],
+            ["Drift model alone", "observed conditions", "−0.025 [−0.057, 0.004]", "0.592 [0.551, 0.626]"],
+            ["Physics-ML hybrid", "observed conditions", "0.064 [0.032, 0.096]", "0.724 [0.678, 0.767]"],
+            ["Hybrid + calibration (served)", "observed conditions", "−0.034 [−0.058, −0.011]", "0.720 [0.676, 0.762]"],
+          ]}
+        />
       </CaseSection>
 
       <CaseSection id="architecture" title="Architecture">
@@ -106,15 +177,6 @@ export default function SargassumPage() {
         <Figure caption="One generated diagnostic: County Line beach, 22 Sep 2026, at a 5-day lead. Left to right: the satellite field that seeded the drift simulation, the simulated drift tracks, and onshore wind at the beach.">
           <FigurePlate src="/work/sargassum-figure.png" alt="Three-panel diagnostic: satellite AFAI anomaly map, OpenDrift particle tracks, onshore wind time series" sizes="(max-width: 1024px) 100vw, 860px" className="!aspect-[1680/528]" />
         </Figure>
-      </CaseSection>
-
-      <CaseSection id="results" title="Results">
-        <p>
-          I benchmarked six models, from simple persistence up to the physics-ML hybrid, against each beach&apos;s seasonal average on the held-out
-          2025–2026 seasons. Given observed conditions, the hybrid scored best (Brier skill +0.064 [0.032, 0.096], ROC-AUC 0.724). With forecast-time
-          inputs alone, no model yet separates from the seasonal average, so the 2027 season is being forecast live and scored automatically in a
-          public track record.
-        </p>
       </CaseSection>
 
       <CaseSection id="next" title="What's next">

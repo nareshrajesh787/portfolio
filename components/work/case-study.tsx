@@ -55,12 +55,13 @@ export function CaseSection({ id, title, children }: { id: string; title: string
 }
 
 /** Headline numbers. Each tile shows the value, what it measures, and what it is compared against. */
-export function StatTiles({ stats }: { stats: { value: string; label: string; compare: string }[] }) {
+/** `neutral` tiles show the value in plain ink instead of the accent, for numbers that are not a win. */
+export function StatTiles({ stats }: { stats: { value: string; label: string; compare: string; neutral?: boolean }[] }) {
   return (
     <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       {stats.map((s) => (
         <div key={s.label} className="rounded-xl bg-surface border border-line-strong p-5">
-          <dd className="text-4xl font-bold tracking-[-0.04em] text-accent tabular-nums">{s.value}</dd>
+          <dd className={`text-4xl font-bold tracking-[-0.04em] tabular-nums ${s.neutral ? "text-ink" : "text-accent"}`}>{s.value}</dd>
           <dt className="text-ink font-medium mt-2">{s.label}</dt>
           <p className="text-sm text-faint mt-1">{s.compare}</p>
         </div>
@@ -158,6 +159,124 @@ export function Decisions({ items }: { items: { title: string; body: string }[] 
           <p className="text-[0.95rem] text-muted leading-relaxed mt-2">{d.body}</p>
         </div>
       ))}
+    </div>
+  );
+}
+
+/**
+ * Horizontal bars compared within panels on one shared scale. One emphasized bar (the model) in the accent,
+ * baselines in neutral grey, every bar labelled directly with its name and value, so no legend is needed.
+ */
+export function BarCompare({
+  panels,
+  unit,
+  label,
+}: {
+  panels: { title: string; rows: { label: string; value: number; highlight?: boolean }[] }[];
+  unit: string;
+  label: string;
+}) {
+  const max = Math.max(...panels.flatMap((p) => p.rows.map((r) => r.value)));
+  return (
+    <div className="!mt-2 grid grid-cols-1 md:grid-cols-2 gap-4" role="group" aria-label={label}>
+      {panels.map((p) => (
+        <div key={p.title} className="rounded-xl bg-surface border border-line-strong p-5">
+          <p className="text-sm font-medium text-ink mb-4">{p.title}</p>
+          <ul className="!list-none !pl-0 !space-y-3">
+            {p.rows.map((r) => (
+              <li key={r.label} className="!pl-0" title={`${r.label}: ${r.value} ${unit}`}>
+                <div className="flex justify-between gap-3 text-sm mb-1">
+                  <span className={r.highlight ? "text-ink font-medium" : "text-muted"}>{r.label}</span>
+                  <span className="text-ink tabular-nums">
+                    {r.value} {unit}
+                  </span>
+                </div>
+                <div className="h-2.5 rounded-full bg-band" aria-hidden>
+                  <div
+                    className={`h-full rounded-full ${r.highlight ? "bg-accent" : "bg-line-strong"}`}
+                    style={{ width: `${(r.value / max) * 100}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export type ForestRow = { label: string; estimate: number; low?: number; high?: number; reference?: boolean };
+
+/**
+ * Point estimates with 95% intervals against a zero line. One series, so one colour; the zero line
+ * carries the meaning ("better than the reference" is right of it). Groups are separated by headings,
+ * not colour. Each row has a native tooltip and is keyboard-focusable; a table sits under it.
+ */
+export function ForestPlot({
+  groups,
+  domain,
+  ticks,
+  axisLabel,
+}: {
+  groups: { title: string; rows: ForestRow[] }[];
+  domain: [number, number];
+  ticks: number[];
+  axisLabel: string;
+}) {
+  const [min, max] = domain;
+  const x = (v: number) => `${((v - min) / (max - min)) * 100}%`;
+  const fmt = (v: number) => (v > 0 ? `+${v.toFixed(3)}` : v.toFixed(3));
+
+  return (
+    <div className="rounded-xl bg-surface border border-line-strong p-4 md:p-6" role="group" aria-label={axisLabel}>
+      {groups.map((g) => (
+        <div key={g.title} className="mb-4 last:mb-0">
+          <p className="text-xs text-faint mb-1">{g.title}</p>
+          {g.rows.map((r) => {
+            const tip = r.reference
+              ? `${r.label}: reference (0 by definition)`
+              : `${r.label}: ${fmt(r.estimate)} [${fmt(r.low!)}, ${fmt(r.high!)}]`;
+            return (
+              <div
+                key={r.label}
+                title={tip}
+                aria-label={tip}
+                tabIndex={0}
+                className="grid grid-cols-[minmax(0,11rem)_1fr] sm:grid-cols-[minmax(0,15rem)_1fr] items-center gap-3 py-1.5 rounded-md hover:bg-surface-2 focus-visible:bg-surface-2 outline-none"
+              >
+                <span className="text-sm text-ink leading-tight">{r.label}</span>
+                <span className="relative h-7" aria-hidden>
+                  <span className="absolute inset-y-0 border-l border-dashed border-faint" style={{ left: x(0) }} />
+                  {!r.reference && (
+                    <span
+                      className="absolute top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-accent/60"
+                      style={{ left: x(r.low!), width: `calc(${x(r.high!)} - ${x(r.low!)})` }}
+                    />
+                  )}
+                  <span
+                    className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 ${
+                      r.reference ? "rotate-45 border-2 border-ink bg-surface" : "rounded-full bg-accent ring-2 ring-surface"
+                    }`}
+                    style={{ left: x(r.estimate) }}
+                  />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      <div className="grid grid-cols-[minmax(0,11rem)_1fr] sm:grid-cols-[minmax(0,15rem)_1fr] gap-3 mt-2 pt-2 border-t border-line" aria-hidden>
+        <span />
+        <span className="relative h-5 text-[11px] text-faint tabular-nums">
+          {ticks.map((t) => (
+            <span key={t} className="absolute -translate-x-1/2" style={{ left: x(t) }}>
+              {t === 0 ? "0" : t.toFixed(2)}
+            </span>
+          ))}
+        </span>
+      </div>
+      <p className="text-xs text-faint mt-1 sm:ml-[15.75rem] ml-[11.75rem]">{axisLabel}</p>
     </div>
   );
 }
