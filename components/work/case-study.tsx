@@ -116,77 +116,48 @@ export function Figure({ caption, children }: { caption: ReactNode; children: Re
   );
 }
 
-export type ForestRow = { label: string; estimate: number; low?: number; high?: number; reference?: boolean };
-
 /**
- * Point estimates with 95% intervals against a zero line. One series, so one colour; the zero line
- * carries the meaning ("better than the reference" is right of it). Groups are separated by headings,
- * not colour. Each row has a native tooltip and is keyboard-focusable; a table sits under it.
+ * Left-to-right data-flow diagram (stacks vertically on small screens). Each stage lists the components in it.
+ * Built from HTML so it stays sharp, themed and readable at any width.
  */
-export function ForestPlot({
-  groups,
-  domain,
-  ticks,
-  axisLabel,
-}: {
-  groups: { title: string; rows: ForestRow[] }[];
-  domain: [number, number];
-  ticks: number[];
-  axisLabel: string;
-}) {
-  const [min, max] = domain;
-  const x = (v: number) => `${((v - min) / (max - min)) * 100}%`;
-  const fmt = (v: number) => (v > 0 ? `+${v.toFixed(3)}` : v.toFixed(3));
-
+export function Pipeline({ stages, label }: { stages: { title: string; items: string[] }[]; label: string }) {
   return (
-    <div className="rounded-xl bg-surface border border-line-strong p-4 md:p-6" role="group" aria-label={axisLabel}>
-      {groups.map((g) => (
-        <div key={g.title} className="mb-4 last:mb-0">
-          <p className="text-xs text-faint mb-1">{g.title}</p>
-          {g.rows.map((r) => {
-            const tip = r.reference
-              ? `${r.label}: reference (0 by definition)`
-              : `${r.label}: ${fmt(r.estimate)} [${fmt(r.low!)}, ${fmt(r.high!)}]`;
-            return (
-              <div
-                key={r.label}
-                title={tip}
-                aria-label={tip}
-                tabIndex={0}
-                className="grid grid-cols-[minmax(0,11rem)_1fr] sm:grid-cols-[minmax(0,15rem)_1fr] items-center gap-3 py-1.5 rounded-md hover:bg-surface-2 focus-visible:bg-surface-2 outline-none"
-              >
-                <span className="text-sm text-ink leading-tight">{r.label}</span>
-                <span className="relative h-7" aria-hidden>
-                  <span className="absolute inset-y-0 border-l border-dashed border-faint" style={{ left: x(0) }} />
-                  {!r.reference && (
-                    <span
-                      className="absolute top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-accent/60"
-                      style={{ left: x(r.low!), width: `calc(${x(r.high!)} - ${x(r.low!)})` }}
-                    />
-                  )}
-                  <span
-                    className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 ${
-                      r.reference ? "rotate-45 border-2 border-ink bg-surface" : "rounded-full bg-accent ring-2 ring-surface"
-                    }`}
-                    style={{ left: x(r.estimate) }}
-                  />
-                </span>
-              </div>
-            );
-          })}
+    <ol aria-label={label} className="!mt-2 flex flex-col lg:flex-row lg:items-stretch gap-2">
+      {stages.map((s, i) => (
+        <li key={s.title} className="flex flex-col lg:flex-row lg:items-center gap-2 flex-1 min-w-0">
+          <div className="flex-1 h-full rounded-xl bg-surface border border-line-strong p-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent mb-2">
+              {i + 1}. {s.title}
+            </p>
+            <ul className="!list-none !pl-0 !space-y-1 text-sm text-ink leading-snug">
+              {s.items.map((item) => (
+                <li key={item} className="!pl-0">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {i < stages.length - 1 && (
+            <span className="self-center text-faint text-lg leading-none rotate-90 lg:rotate-0" aria-hidden>
+              →
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** One technical decision: what was chosen, and why. */
+export function Decisions({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <div className="!mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {items.map((d) => (
+        <div key={d.title} className="rounded-xl bg-surface border border-line-strong p-5">
+          <h3 className="text-ink font-semibold leading-snug">{d.title}</h3>
+          <p className="text-[0.95rem] text-muted leading-relaxed mt-2">{d.body}</p>
         </div>
       ))}
-      <div className="grid grid-cols-[minmax(0,11rem)_1fr] sm:grid-cols-[minmax(0,15rem)_1fr] gap-3 mt-2 pt-2 border-t border-line" aria-hidden>
-        <span />
-        <span className="relative h-5 text-[11px] text-faint tabular-nums">
-          {ticks.map((t) => (
-            <span key={t} className="absolute -translate-x-1/2" style={{ left: x(t) }}>
-              {t === 0 ? "0" : t.toFixed(2)}
-            </span>
-          ))}
-        </span>
-      </div>
-      <p className="text-xs text-faint mt-1 sm:ml-[15.75rem] ml-[11.75rem]">{axisLabel}</p>
     </div>
   );
 }

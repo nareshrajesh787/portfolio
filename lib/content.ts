@@ -200,7 +200,7 @@ export const projects: Project[] = [
     summary:
       "Daily seaweed forecasts for 8 South Florida beaches from satellite detections, an ocean-drift model and LightGBM, with a cleanup-crew planner.",
     result:
-      "On a frozen 2025–26 test, nothing using forecast-time data beat a seasonal average, and the write-up says so up front.",
+      "Fully automated: a daily GitHub Action freezes forecasts for 8 beaches, scores past ones, and publishes the API behind a live map and crew planner.",
     tags: ["Python", "LightGBM", "OpenDrift", "Next.js", "GitHub Actions"],
     image: { src: "/work/sargassum-app.png", alt: "Sargassum Forecast map with beach-level forecasts", kind: "screenshot" },
     links: [
