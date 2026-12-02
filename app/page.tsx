@@ -44,17 +44,19 @@ export default function Home() {
             <NowPanel src="/innovateatl-speaking.jpg" alt="Naresh Rajesh speaking at InnovateATL" />
           </div>
 
-          {/* The Now line gets a full row to itself; recognition sits below it */}
-          <div className="py-5 border-t border-line">
-            <NowLine />
+          {/* Now + recognition share one row on wide screens */}
+          <div className="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-10 py-6 border-t border-line">
+            <div className="flex-1 min-w-0">
+              <NowLine />
+            </div>
+            <ul className="flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap gap-x-5 gap-y-1 text-sm text-muted" aria-label="Recognition">
+              {proof.map((p) => (
+                <li key={p.strong} className="xl:whitespace-nowrap">
+                  <span className="text-ink font-medium">{p.strong}</span> {p.rest}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-1 py-5 border-t border-line text-sm text-muted" aria-label="Recognition">
-            {proof.map((p) => (
-              <li key={p.strong}>
-                <span className="text-ink font-medium">{p.strong}</span> {p.rest}
-              </li>
-            ))}
-          </ul>
         </NowProvider>
       </section>
 
