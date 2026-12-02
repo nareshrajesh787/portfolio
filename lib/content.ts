@@ -30,8 +30,8 @@ export type NowItem = {
 // Drives the rotating "Now" line and hero panel caption on the home page.
 export const now: NowItem[] = [
   { text: "Building flight-data pipelines for drones", org: "iVue Robotics", role: "SWE Intern", stat: "AWS · Vue · Nuxt" },
-  { text: "Shipped a Bayesian F1 race-strategy engine that runs in your browser", org: "Undercut", role: "Creator", stat: "62 races backtested", href: "/work/undercut" },
-  { text: "Expanding a statewide startup competition to NC and TN", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
+  { text: "Shipped a Bayesian F1 race-strategy engine", org: "Undercut", role: "Creator", stat: "62 races backtested", href: "/work/undercut" },
+  { text: "Expanding a startup competition to NC and TN", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
   { text: "Building AI tools for Georgia nonprofits", org: "LearnAI", role: "Co-founder", stat: "110+ staff using them", href: "https://learnai-forsyth.vercel.app/" },
   { text: "Leading a 350-member chapter as Co-President", org: "FBLA", role: "Co-President", stat: "350 members" },
 ];

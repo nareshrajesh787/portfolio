@@ -60,20 +60,16 @@ body {
   }
 }
 
-/* Vertical text rotator used by the "Now" line */
-.rotator { position: relative; height: 1.5em; overflow: hidden; }
+/* Vertical text rotator used by the "Now" line. Every item sits in the same grid cell, so the box is
+   always as tall as the longest item and text wraps instead of being clipped at narrow widths. */
+.rotator { display: grid; overflow: hidden; }
 .rotator > span {
-  position: absolute; inset: 0 auto auto 0; white-space: nowrap;
+  grid-area: 1 / 1; align-self: center;
   opacity: 0; transform: translateY(100%);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 .rotator > span[data-state="on"] { opacity: 1; transform: none; }
 .rotator > span[data-state="out"] { opacity: 0; transform: translateY(-100%); }
-
-@media (max-width: 767px) {
-  .rotator { height: 3em; }
-  .rotator > span { white-space: normal; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

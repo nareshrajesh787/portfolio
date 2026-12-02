@@ -87,7 +87,7 @@ export function NowPanel({ src, alt }: { src: string; alt: string }) {
       <div className="relative aspect-[4/3]">
         <Image src={src} alt={alt} fill priority sizes="(max-width: 768px) 100vw, 420px" className="object-cover object-[center_30%]" />
       </div>
-      <figcaption className="flex justify-between gap-3 px-3.5 py-3 text-[13px] text-muted">
+      <figcaption className="flex flex-wrap justify-between gap-x-3 gap-y-1 px-3.5 py-3 text-[13px] text-muted">
         <span key={`c${index}`} className="animate-fade-in">
           <span className="text-accent text-[10px] align-[1px]">●</span>{" "}
           <b className="text-ink font-semibold">{item.org}</b> · {item.role}
