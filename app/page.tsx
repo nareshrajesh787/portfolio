@@ -49,9 +49,9 @@ export default function Home() {
             <div className="flex-1 min-w-0">
               <NowLine />
             </div>
-            <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-1 text-sm text-muted" aria-label="Recognition">
+            <ul className="flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap gap-x-5 gap-y-1 text-sm text-muted" aria-label="Recognition">
               {proof.map((p) => (
-                <li key={p.strong}>
+                <li key={p.strong} className="xl:whitespace-nowrap">
                   <span className="text-ink font-medium">{p.strong}</span> {p.rest}
                 </li>
               ))}

@@ -30,8 +30,8 @@ export type NowItem = {
 // Drives the rotating "Now" line and hero panel caption on the home page.
 export const now: NowItem[] = [
   { text: "Building flight-data pipelines for drones", org: "iVue Robotics", role: "SWE Intern", stat: "AWS · Vue · Nuxt" },
-  { text: "Finishing a Bayesian F1 race-strategy engine", org: "Undercut", role: "Creator", stat: "62 races backtested", href: "/work/undercut" },
-  { text: "Expanding a statewide startup competition to NC and TN", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
+  { text: "Shipped a Bayesian F1 race-strategy engine", org: "Undercut", role: "Creator", stat: "62 races backtested", href: "/work/undercut" },
+  { text: "Expanding a startup competition to NC and TN", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
   { text: "Building AI tools for Georgia nonprofits", org: "LearnAI", role: "Co-founder", stat: "110+ staff using them", href: "https://learnai-forsyth.vercel.app/" },
   { text: "Leading a 350-member chapter as Co-President", org: "FBLA", role: "Co-President", stat: "350 members" },
 ];
@@ -178,15 +178,16 @@ export const projects: Project[] = [
     slug: "undercut",
     title: "Undercut",
     date: "Dec 2026",
-    status: "In progress",
+    status: "Live",
     summary:
-      "A probabilistic F1 race-strategy engine that updates its forecast of every driver's race lap by lap and plans pit stops that react to safety cars.",
+      "A probabilistic F1 race-strategy engine: a Bayesian lap-time model, a safety-car-aware pit optimizer, and a site that runs the same engine in your browser.",
     result:
       "At half distance, cut the median error on a driver's remaining race time from 30.5 s to 9.2 s across 62 races, with calibrated intervals.",
-    tags: ["Python", "Bayesian modeling", "Dynamic programming", "pandera"],
-    image: { src: "/work/undercut-era-shift.png", alt: "Undercut forecast error on 2026 races by prior setting", kind: "figure" },
+    tags: ["Python", "Bayesian modeling", "Dynamic programming", "TypeScript", "Next.js"],
+    image: { src: "/work/undercut-site.jpg", alt: "Undercut site showing a racetrack and every driver's tyre stints", kind: "screenshot" },
     links: [
       { label: "Case study", href: "/work/undercut" },
+      { label: "Live site", href: "https://undercut-inky.vercel.app" },
       { label: "Code", href: "https://github.com/nareshrajesh787/undercut" },
     ],
     caseStudy: true,
@@ -201,11 +202,12 @@ export const projects: Project[] = [
       "Daily seaweed forecasts for 8 South Florida beaches from satellite detections, an ocean-drift model and LightGBM, with a cleanup-crew planner.",
     result:
       "Fully automated: a daily GitHub Action freezes forecasts for 8 beaches, scores past ones, and publishes the API behind a live map and crew planner.",
-    tags: ["Python", "LightGBM", "OpenDrift", "Next.js", "GitHub Actions"],
-    image: { src: "/work/sargassum-app.png", alt: "Sargassum Forecast map with beach-level forecasts", kind: "screenshot" },
+    tags: ["Python", "LightGBM", "OpenDrift", "Next.js", "GitHub Actions", "Static API"],
+    image: { src: "/work/sargassum-home.jpg", alt: "Sargassum Forecast home page with beach-by-beach forecast table", kind: "screenshot" },
     links: [
       { label: "Case study", href: "/work/sargassum-forecast" },
       { label: "Live app", href: "https://sargassum-forecast.vercel.app" },
+      { label: "Walkthrough video", href: "https://github.com/nareshrajesh787/sargassum-forecast/blob/main/docs/demo-90s.mp4" },
       { label: "Code", href: "https://github.com/nareshrajesh787/sargassum-forecast" },
     ],
     caseStudy: true,

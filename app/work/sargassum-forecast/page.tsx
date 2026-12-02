@@ -36,8 +36,18 @@ export default function SargassumPage() {
             { value: "5", label: "Live data sources fused", compare: "Satellite, ocean, weather, tides, beach reports" },
           ]}
         />
-        <Figure caption="The live app: each beach's chance of a moderate-or-worse sargassum day, with a lead-time slider, simulated drift particles, and an 80% band from past performance.">
-          <BrowserFrame src="/work/sargassum-app.png" alt="Sargassum Forecast map of 8 Broward County beaches" sizes="(max-width: 1024px) 100vw, 860px" />
+        <Figure
+          caption={
+            <>
+              The live site: tomorrow&apos;s outlook, a day picker for the week ahead, and a table comparing each beach&apos;s forecast with the usual
+              for the date.{" "}
+              <a href="https://sargassum-forecast.vercel.app" target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line-strong underline-offset-4 hover:text-accent">
+                Open the live site ↗
+              </a>
+            </>
+          }
+        >
+          <BrowserFrame src="/work/sargassum-home.jpg" alt="Sargassum forecast home page: map of South Florida with a beach-by-beach forecast table" sizes="(max-width: 1024px) 100vw, 860px" />
         </Figure>
       </CaseSection>
 
@@ -114,6 +124,17 @@ export default function SargassumPage() {
         />
       </CaseSection>
 
+      <CaseSection id="planner" title="Crew planner">
+        <p>
+          Cities don&apos;t just need a probability, they need a plan. The planner takes a crew-hour budget and a booking lead, then picks the beaches
+          that cover the most expected sargassum with an exact knapsack solver, shown side by side with the plan you&apos;d get from the calendar
+          average alone.
+        </p>
+        <Figure caption="Planning crews two days ahead with an 8 crew-hour budget.">
+          <BrowserFrame src="/work/sargassum-planner.jpg" alt="Crew planner: crew-hour allocation bar and plans from the forecast and from the calendar average" sizes="(max-width: 1024px) 100vw, 860px" className="!aspect-[1440/600]" />
+        </Figure>
+      </CaseSection>
+
       <CaseSection id="architecture" title="Architecture">
         <Pipeline
           label="Sargassum Forecast pipeline"
@@ -147,8 +168,8 @@ export default function SargassumPage() {
               body: "A daily GitHub Action issues, freezes and scores forecasts, then publishes a static JSON API that the Next.js app (a static export on Vercel) reads. Every forecast is versioned in git before the outcome is known.",
             },
             {
-              title: "A decision tool, not just a map",
-              body: "The crew planner allocates a fixed budget of cleanup hours across beaches with an exact knapsack solver, implemented in both Python and TypeScript with tests on each.",
+              title: "Probabilities people can read",
+              body: "Each beach shows its odds as 20 dots, standing for 20 days like this one, with a marker for what's usual on that date, so the forecast reads without knowing statistics.",
             },
             {
               title: "Evaluation built in from day one",
@@ -171,6 +192,9 @@ export default function SargassumPage() {
             <strong>CI.</strong> pytest, ruff and mypy on the Python side, plus TypeScript tests for the planner.
           </li>
           <li>
+            <strong>Runs unattended.</strong> The daily job has been issuing forecasts on its own since mid-November 2026.
+          </li>
+          <li>
             <strong>Monitoring.</strong> The daily job opens a GitHub issue automatically if any input goes stale for more than 3 days.
           </li>
           <li>
@@ -180,6 +204,33 @@ export default function SargassumPage() {
         <Figure caption="One generated diagnostic: County Line beach, 22 Sep 2026, at a 5-day lead. Left to right: the satellite field that seeded the drift simulation, the simulated drift tracks, and onshore wind at the beach.">
           <FigurePlate src="/work/sargassum-figure.png" alt="Three-panel diagnostic: satellite AFAI anomaly map, OpenDrift particle tracks, onshore wind time series" sizes="(max-width: 1024px) 100vw, 860px" className="!aspect-[1680/528]" />
         </Figure>
+      </CaseSection>
+
+      <CaseSection id="api" title="Open API">
+        <p>The whole site reads plain static JSON that anyone can use without a key, refreshed daily:</p>
+        <ul>
+          <li>
+            <code>/api/v1/forecast/latest.json</code>: each beach and lead (1, 2, 3, 5, 7 days) with probability, 80% band, seasonal average and
+            drift index
+          </li>
+          <li>
+            <code>/api/v1/forecast/YYYY-MM-DD.json</code>: the forecast issued on any past date
+          </li>
+          <li>
+            <code>/api/v1/track_record.json</code>: live scoring so far
+          </li>
+          <li>
+            <code>/api/v1/results.json</code> and <code>sites.json</code>: held-out test results and beach coordinates
+          </li>
+          <li>
+            <code>/api/v1/drift/latest.geojson</code>: simulated particle positions for each lead window
+          </li>
+        </ul>
+        <p>
+          <a href="https://sargassum-forecast.vercel.app/api/v1/forecast/latest.json" target="_blank" rel="noopener noreferrer" className="text-accent hover:brightness-110 font-medium">
+            See today&apos;s forecast JSON ↗
+          </a>
+        </p>
       </CaseSection>
 
       <CaseSection id="next" title="What's next">
