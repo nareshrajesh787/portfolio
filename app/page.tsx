@@ -65,7 +65,7 @@ export default function Home() {
         title="Selected work"
         aside={
           <>
-            <p>A race-strategy engine, a seaweed forecast, AI tools for nonprofits, and a speech coach.</p>
+            <p>A race-strategy engine, a seaweed forecast, a speaking coach, and AI tools for nonprofits.</p>
             <Link href="/work" className="inline-block mt-4 text-ink font-medium hover:text-accent transition-colors">
               All work →
             </Link>

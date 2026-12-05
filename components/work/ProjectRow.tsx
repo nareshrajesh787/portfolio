@@ -42,10 +42,14 @@ function ProjectMeta({ project }: { project: Project }) {
   );
 }
 
-/** A larger card for the strongest projects: image on top, more room for the summary and result. */
-export function FeaturedCard({ project, sizes = "(max-width: 1024px) 100vw, 560px" }: { project: Project; sizes?: string }) {
+/**
+ * A larger card for the strongest projects: image on top, more room for the summary and result.
+ * `wide` spans both columns with the image beside the text, at the same image width as its neighbours.
+ */
+export function FeaturedCard({ project, wide = false, sizes = "(max-width: 1024px) 100vw, 560px" }: { project: Project; wide?: boolean; sizes?: string }) {
+  const layout = wide ? "lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-x-[68px]" : "";
   return (
-    <article className="flex flex-col gap-5 p-5 md:p-6 rounded-2xl bg-surface border border-line-strong">
+    <article className={`flex flex-col gap-5 p-5 md:p-6 rounded-2xl bg-surface border border-line-strong ${layout}`}>
       <ProjectImage project={project} sizes={sizes} />
       <div className="flex flex-col flex-1">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -69,7 +73,7 @@ export function FeaturedCard({ project, sizes = "(max-width: 1024px) 100vw, 560p
   );
 }
 
-/** Featured projects as large cards side by side, then the rest as rows. No group labels: size and order carry the ranking. */
+/** Featured projects as large cards side by side (an odd last one spans the row), then the rest as rows. No group labels: size and order carry the ranking. */
 export function ProjectList({ projects }: { projects: Project[] }) {
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
@@ -77,8 +81,8 @@ export function ProjectList({ projects }: { projects: Project[] }) {
     <div className="space-y-5">
       {featured.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {featured.map((p) => (
-            <FeaturedCard key={p.slug} project={p} />
+          {featured.map((p, i) => (
+            <FeaturedCard key={p.slug} project={p} wide={featured.length % 2 === 1 && i === featured.length - 1} />
           ))}
         </div>
       )}

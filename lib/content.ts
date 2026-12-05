@@ -33,6 +33,7 @@ export const now: NowItem[] = [
   { text: "Shipped a Bayesian F1 race-strategy engine", org: "Undercut", role: "Creator", stat: "62 races backtested", href: "/work/undercut" },
   { text: "Expanding a startup competition to NC and TN", org: "InnovateATL", role: "Co-founder", stat: "200+ competitors", href: "https://innovateatl.org/" },
   { text: "Building AI tools for Georgia nonprofits", org: "LearnAI", role: "Co-founder", stat: "110+ staff using them", href: "https://learnai-forsyth.vercel.app/" },
+  { text: "Shipped Spark, an AI speaking coach", org: "Spark", role: "Creator", stat: "Live app", href: "https://spark-orcin-one.vercel.app" },
   { text: "Leading a 350-member chapter as Co-President", org: "FBLA", role: "Co-President", stat: "350 members" },
 ];
 
@@ -214,6 +215,22 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "spark",
+    title: "Spark",
+    date: "Dec 2026",
+    status: "Live",
+    summary:
+      "An AI speaking coach: record a rehearsal and get feedback tied to exact moments in the audio, starting with what to fix first.",
+    result: "Delivery is scored by code from measured pace, pauses and pitch, and AI spending is capped before any paid call is made.",
+    tags: ["TypeScript", "Next.js", "Python", "Gemini", "AssemblyAI"],
+    image: { src: "/work/spark-home.jpg", alt: "Spark home page: a recording waveform and transcript with coaching notes on specific moments", kind: "screenshot" },
+    links: [
+      { label: "Live app", href: "https://spark-orcin-one.vercel.app" },
+      { label: "Code", href: "https://github.com/nareshrajesh787/spark" },
+    ],
+    featured: true,
+  },
+  {
     slug: "learnai-assistants",
     title: "AI assistants for nonprofits",
     date: "2026",
@@ -227,21 +244,6 @@ export const projects: Project[] = [
       { label: "MentorMe demo", href: "https://mentorme-chatbot.vercel.app" },
       { label: "Autrey Mill demo", href: "https://autrey-mill-chatbot.vercel.app" },
       { label: "Code", href: "https://github.com/nareshrajesh787/mentorme-chatbot" },
-    ],
-  },
-  {
-    slug: "speechscore",
-    title: "SpeechScore",
-    date: "Sep 2026",
-    status: "Live",
-    summary:
-      "A speech coaching platform: AssemblyAI transcription feeds Gemini rubric scoring for real-time feedback on pacing, clarity and filler words.",
-    result: "Solo full-stack build (React, FastAPI, Firebase auth), deployed and live.",
-    tags: ["React", "FastAPI", "AssemblyAI", "Gemini", "Firebase"],
-    image: { src: "/speechscore.png", alt: "SpeechScore practice studio", kind: "screenshot" },
-    links: [
-      { label: "Live app", href: "https://speech-score.vercel.app/" },
-      { label: "Code", href: "https://github.com/nareshrajesh787/SpeechScore" },
     ],
   },
   {
@@ -259,6 +261,7 @@ export const projects: Project[] = [
 
 /** Older work, listed compactly under "More" on the Work page. */
 export const moreWork = [
+  { title: "SpeechScore", detail: "Speech coaching platform with AssemblyAI transcription and Gemini rubric scoring (React, FastAPI).", href: "https://github.com/nareshrajesh787/SpeechScore" },
   { title: "PeerPoint", detail: "AI peer-review platform (Django, OpenAI). 2nd, Lanier Regional Tech Fair.", href: "https://github.com/nareshrajesh787/PeerPoint" },
   { title: "EcoSearch", detail: "Address-level climate data explorer (Django, Open-Meteo). 2nd overall, West Hack'd.", href: "https://github.com/nareshrajesh787/EcoSearch" },
   { title: "CS50 AI", detail: "Search, logic and game-playing agents: minimax Tic-Tac-Toe, Minesweeper inference, Knights and Knaves.", href: "https://github.com/nareshrajesh787?tab=repositories&q=CS50AI" },
