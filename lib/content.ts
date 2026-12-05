@@ -223,7 +223,7 @@ export const projects: Project[] = [
       "An AI speaking coach: record a rehearsal and get feedback tied to exact moments in the audio, starting with what to fix first.",
     result: "Delivery is scored by code from measured pace, pauses and pitch, and AI spending is capped before any paid call is made.",
     tags: ["TypeScript", "Next.js", "Python", "Gemini", "AssemblyAI"],
-    image: { src: "/work/spark-transcript.png", alt: "Spark transcript with filler words marked and coaching notes on specific moments", kind: "screenshot" },
+    image: { src: "/work/spark-home.jpg", alt: "Spark home page: a recording waveform and transcript with coaching notes on specific moments", kind: "screenshot" },
     links: [
       { label: "Live app", href: "https://spark-orcin-one.vercel.app" },
       { label: "Code", href: "https://github.com/nareshrajesh787/spark" },
