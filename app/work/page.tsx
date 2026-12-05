@@ -7,7 +7,7 @@ import { moreWork, projects } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Projects by Naresh Rajesh: Undercut (Bayesian F1 race strategy), Sargassum Forecast (satellite + ocean-drift seaweed forecasting), AI assistants for nonprofits, SpeechScore and Clarity.",
+    "Projects by Naresh Rajesh: Undercut (Bayesian F1 race strategy), Sargassum Forecast (satellite + ocean-drift seaweed forecasting), Spark (AI speaking coach), AI assistants for nonprofits and Clarity.",
   alternates: { canonical: "/work" },
 };
 
