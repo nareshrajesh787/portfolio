@@ -231,6 +231,23 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "overturn",
+    title: "Overturn",
+    date: "Dec 2026",
+    status: "Live",
+    summary:
+      "An AI appeals agent for physical therapy clinics: it works a denied insurance claim, proves every figure from the patient's chart, and waits for a person to sign.",
+    result:
+      "On six claims it had never seen, it chose the right next step in 17 of 18 runs at about one cent each (synthetic claims, simulated insurer).",
+    tags: ["TypeScript", "React", "MCP tools", "Claude", "Agent evaluation"],
+    image: { src: "/work/overturn-home.jpg", alt: "Overturn home page: a denied claim, the chart evidence and a signed appeal letter", kind: "screenshot" },
+    links: [
+      { label: "Live demo", href: "https://overturn-seven.vercel.app" },
+      { label: "Code", href: "https://github.com/nareshrajesh787/overturn" },
+    ],
+    featured: true,
+  },
+  {
     slug: "learnai-assistants",
     title: "AI assistants for nonprofits",
     date: "2026",
@@ -267,4 +284,4 @@ export const moreWork = [
   { title: "CS50 AI", detail: "Search, logic and game-playing agents: minimax Tic-Tac-Toe, Minesweeper inference, Knights and Knaves.", href: "https://github.com/nareshrajesh787?tab=repositories&q=CS50AI" },
 ];
 
-export const homeProjects = projects.slice(0, 4);
+export const homeProjects = projects.slice(0, 5);
