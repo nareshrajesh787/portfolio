@@ -236,9 +236,9 @@ export const projects: Project[] = [
     date: "Dec 2026",
     status: "Live",
     summary:
-      "An AI appeals agent for physical therapy clinics: it works a denied insurance claim, proves every figure from the patient's chart, and waits for a person to sign.",
+      "An AI appeals agent for physical therapy clinics: it works a denied insurance claim, a deterministic checker verifies every quote, number and date against the patient's chart, and a person signs before anything goes out.",
     result:
-      "On six claims it had never seen, it chose the right next step in 17 of 18 runs at about one cent each (synthetic claims, simulated insurer).",
+      "On six held-out claims it had never seen, it chose the correct next step in 17 of 18 runs at about one cent per claim, backed by 278 tests (synthetic claims, simulated insurer).",
     tags: ["TypeScript", "React", "MCP tools", "Claude", "Agent evaluation"],
     image: { src: "/work/overturn-home.jpg", alt: "Overturn home page: a denied claim, the chart evidence and a signed appeal letter", kind: "screenshot" },
     links: [
